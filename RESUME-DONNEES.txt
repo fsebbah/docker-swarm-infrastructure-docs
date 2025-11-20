@@ -1,0 +1,54 @@
+╔═══════════════════════════════════════════════════════════════╗
+║           OÙ SONT LES DONNÉES ? - RÉSUMÉ VISUEL              ║
+╚═══════════════════════════════════════════════════════════════╝
+
+📍 STOCKAGE SUR DATABASES (192.168.1.185)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ chat_studio_postgres  → Disque local (/data/docker/volumes/)
+✅ db3_postgres          → Disque local (/data/docker/volumes/)
+✅ redis_server          → Disque local (conteneur standalone)
+
+  → Critique : Si databases tombe, TOUT s'arrête
+  → Solution  : Backups automatiques toutes les 3h
+
+
+📍 STOCKAGE SUR HOST4 (192.168.1.163 via NFS)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔴 azychat_postgres     → NFS host4:/mnt/nfsdata/postgres (DOWN)
+✅ azychat_redis        → NFS host4:/mnt/nfsdata/redis
+✅ azychat_qdrant       → NFS host4:/mnt/nfsdata/qdrant
+
+  → Problème : host2 et host3 ne peuvent pas accéder (no route)
+  → Solution  : Contraindre ces services à host4 uniquement
+
+
+📍 NFS PARTAGÉ (192.168.1.4) - 545 GB disponibles
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ Accessible depuis TOUS les nœuds
+✅ Utilisé pour : /mnt/nfs-storage/
+✅ Backups automatiques (à installer)
+
+
+══════════════════════════════════════════════════════════════
+
+🎯 ACTIONS IMMÉDIATES :
+
+1. Redémarrer azychat_postgres (contrainte host4) :
+   docker service update --constraint-add 'node.hostname == host4' azychat_postgres
+
+2. Installer les backups automatiques :
+   cd /home/fsebb/data_proces/swarm-restart-service
+   sudo ./install-backups.sh
+
+══════════════════════════════════════════════════════════════
+
+📊 RÉSUMÉ DES SPOF (Single Point of Failure) :
+
+• databases   → chat_studio, db3, celery, redis_server
+• host4       → azychat_postgres, azychat_redis, azychat_qdrant
+
+Solution : BACKUPS AUTOMATIQUES (protection max 3h de perte)
+
+══════════════════════════════════════════════════════════════
+
+📄 Documentation complète : CARTE-DES-DONNEES.md

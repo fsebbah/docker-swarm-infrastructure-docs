@@ -1,0 +1,20 @@
+[Unit]
+Description=Restart Docker Swarm services after boot
+After=docker.service
+Requires=docker.service
+# Attendre que le réseau soit prêt
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/restart-swarm-services.sh
+RemainAfterExit=yes
+StandardOutput=journal
+StandardError=journal
+
+# Délai de sécurité
+TimeoutStartSec=300
+
+[Install]
+WantedBy=multi-user.target

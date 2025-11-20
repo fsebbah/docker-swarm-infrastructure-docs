@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  registry:
+    image: registry:2
+    ports:
+      - "5000:5000"
+    volumes:
+      - /mnt/nfs-storage/registry:/var/lib/registry
+    networks:
+      - registry-network
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.hostname == databases
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  registry-network:
+    driver: overlay
+    attachable: true

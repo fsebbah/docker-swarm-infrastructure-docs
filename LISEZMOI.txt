@@ -1,0 +1,78 @@
+═══════════════════════════════════════════════════════════════
+   SOLUTIONS DOCKER SWARM - RÉSUMÉ ULTRA RAPIDE
+═══════════════════════════════════════════════════════════════
+
+📦 Package créé le : 2025-11-20
+📍 Emplacement : /home/fsebb/data_proces/swarm-restart-service/
+
+───────────────────────────────────────────────────────────────
+✅ PROBLÈME 1 : Services qui ne redémarrent pas au reboot
+───────────────────────────────────────────────────────────────
+
+STATUS : ✅ RÉSOLU ET INSTALLÉ
+
+Au prochain reboot, les services redémarreront automatiquement
+après 30 secondes de stabilisation du Swarm.
+
+📝 Documentation : README.md
+
+───────────────────────────────────────────────────────────────
+⚠️  PROBLÈME 2 : Single Point of Failure (SPOF)
+───────────────────────────────────────────────────────────────
+
+STATUS : ❌ NON INSTALLÉ (optionnel)
+
+Si databases tombe → Celery s'arrête
+Solution : Registry Docker privé
+
+📝 Lire d'abord : REGISTRY-SIMPLE.md (explications)
+📝 Puis suivre : GUIDE-REGISTRY.md (installation)
+
+Durée : ~30 minutes
+
+───────────────────────────────────────────────────────────────
+🚀 DÉMARRAGE RAPIDE
+───────────────────────────────────────────────────────────────
+
+Nouveau ? Lisez dans cet ordre :
+  1. INDEX.md           ← Vue d'ensemble
+  2. README.md          ← Problème 1 (déjà résolu)
+  3. REGISTRY-SIMPLE.md ← Problème 2 (explication)
+
+Installer le registry ?
+  1. ./setup-registry.sh
+  2. ./migrate-images-to-registry.sh
+  3. ./update-services-to-registry.sh
+
+───────────────────────────────────────────────────────────────
+📊 ÉTAT ACTUEL DE VOTRE CLUSTER
+───────────────────────────────────────────────────────────────
+
+Nœuds        : 4 managers (databases, host2, host3, host4)
+Leader       : host3
+Services OK  : azychat_*, torah_*, qdrant-*
+Services KO  : celery_*, chat_studio_* (contraints à databases)
+
+Solution installée : Redémarrage auto après reboot ✅
+Solution optionnelle : Registry privé pour haute dispo ❌
+
+───────────────────────────────────────────────────────────────
+🔍 COMMANDES UTILES
+───────────────────────────────────────────────────────────────
+
+# Voir l'état du cluster
+docker node ls
+docker service ls
+
+# Vérifier le service de redémarrage
+systemctl status restart-swarm-services.service
+sudo cat /var/log/restart-swarm-services.log
+
+# Voir où tournent les conteneurs
+docker service ps celery_stack_celery_worker
+
+───────────────────────────────────────────────────────────────
+
+Questions ? Consultez INDEX.md ou les fichiers de documentation.
+
+═══════════════════════════════════════════════════════════════

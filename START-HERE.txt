@@ -1,0 +1,40 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                    PAR OÙ COMMENCER ?                         ║
+╚═══════════════════════════════════════════════════════════════╝
+
+📍 VOUS ÊTES ICI : /home/fsebb/data_proces/swarm-restart-service/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACTION RECOMMANDÉE (2 minutes) :
+
+    sudo ./install-backups.sh
+
+    → Installe les backups automatiques toutes les 3h
+    → Protection immédiate contre perte de données
+    → 0 risque, 0 impact performance
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📚 POUR COMPRENDRE :
+
+    1. LISEZMOI.txt           ← Résumé ultra rapide
+    2. INDEX.md               ← Vue d'ensemble
+    3. README-BACKUPS.md      ← Pourquoi les backups ?
+    4. SYNTHESE-COMPLETE.md   ← Tout le raisonnement
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ CE QUI EST DÉJÀ FAIT :
+
+    • Services redémarrent après reboot (installé sur tous les nœuds)
+    • Scripts de registry prêts (optionnel)
+    • Scripts de backup prêts (à installer)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❓ VOUS HÉSITEZ ?
+
+    Lisez README-BACKUPS.md → Explique tout simplement
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

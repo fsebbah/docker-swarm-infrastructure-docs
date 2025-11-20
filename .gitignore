@@ -1,0 +1,19 @@
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.swp
+*~
+
+# Backup files
+*.bak
+*.backup
+
+# Environment files with secrets
+.env
+*.env
+
+# IDE
+.vscode/
+.idea/
